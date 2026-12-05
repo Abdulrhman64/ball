@@ -1,0 +1,289 @@
+[gd_scene format=3 uid="uid://dwt38ig77xm7t"]
+
+[ext_resource type="Texture2D" uid="uid://b5ng5h8jp3a13" path="res://assets/shades.png" id="1_q2lpl"]
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_i8asg"]
+enabled = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_erw1h"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_rtrbs"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_mrx3e"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_erw1h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tv0cb"]
+size = Vector2(68, 216)
+
+[sub_resource type="Animation" id="Animation_q2lpl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/chest/head:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8, -24)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/chest/arm2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.9198622]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/chest/arm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.2217305]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/chest/arm2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8, 24)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/chest/arm:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-8, 16)]
+}
+
+[sub_resource type="Animation" id="Animation_afpa3"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/chest/head:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.4, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(8, -24), Vector2(8, -16), Vector2(8, -24)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/chest/arm2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.4, 0.8666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-1.9198622, -2.0895102, -1.9198622]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/chest/arm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-1.2217305, -1.016686, -1.2217305]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/chest/arm2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.03333334, 0.4, 0.8666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(8, 24), Vector2(16, 24), Vector2(8, 24)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n74hp"]
+_data = {
+&"RESET": SubResource("Animation_q2lpl"),
+&"idle": SubResource("Animation_afpa3")
+}
+
+[node name="character2" type="CharacterBody2D" unique_id=549283748]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=174445894]
+modification_stack = SubResource("SkeletonModificationStack2D_i8asg")
+
+[node name="chest" type="Bone2D" parent="Skeleton2D" unique_id=1302742836]
+position = Vector2(0, -32)
+rest = Transform2D(1, 0, 0, 1, 0, -32)
+editor_settings/show_bone_gizmo = false
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Skeleton2D/chest" unique_id=1800403593]
+modulate = Color(0.80951214, 6.256998e-07, 0.46105933, 1)
+position = Vector2(0, 35.999996)
+scale = Vector2(15.999999, 88.00001)
+mesh = SubResource("QuadMesh_erw1h")
+
+[node name="arm" type="Bone2D" parent="Skeleton2D/chest" unique_id=702877872]
+position = Vector2(-8, 16)
+rotation = -1.2217305
+scale = Vector2(0.9999311, 0.9999311)
+rest = Transform2D(0.3420193, -0.9396903, 0.9396903, 0.3420193, -8, 16)
+editor_settings/show_bone_gizmo = false
+
+[node name="hand" type="Bone2D" parent="Skeleton2D/chest/arm" unique_id=294285915]
+position = Vector2(-52.19704, 12.468739)
+rotation = -0.5235988
+scale = Vector2(0.9999993, 0.9999993)
+rest = Transform2D(0.8660248, -0.49999964, 0.49999964, 0.8660248, -52.19704, 12.468739)
+editor_settings/show_bone_gizmo = false
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Skeleton2D/chest/arm/hand" unique_id=460217438]
+modulate = Color(0, 0.42659068, 0.020071004, 1)
+z_index = 2
+position = Vector2(-5.9604645e-07, 0)
+scale = Vector2(64, 13.999997)
+mesh = SubResource("QuadMesh_rtrbs")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Skeleton2D/chest/arm" unique_id=1671679104]
+modulate = Color(9.746477e-07, 0.44029802, 0.0027840752, 1)
+position = Vector2(-5.9604645e-07, 0)
+scale = Vector2(63.999996, 13.999997)
+mesh = SubResource("QuadMesh_rtrbs")
+
+[node name="arm2" type="Bone2D" parent="Skeleton2D/chest" unique_id=1612635480]
+z_index = -1
+position = Vector2(8, 24)
+rotation = -1.9198622
+scale = Vector2(0.9999351, 0.9999351)
+rest = Transform2D(-0.34201992, -0.9396921, 0.9396921, -0.34201992, 8, 24)
+editor_settings/show_bone_gizmo = false
+
+[node name="hand" type="Bone2D" parent="Skeleton2D/chest/arm2" unique_id=1597384325]
+position = Vector2(-56.49746, 14.143594)
+rotation = -0.5235988
+scale = Vector2(0.9999996, 0.9999996)
+rest = Transform2D(0.86602503, -0.4999998, 0.4999998, 0.86602503, -56.49746, 14.143594)
+editor_settings/show_bone_gizmo = false
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Skeleton2D/chest/arm2/hand" unique_id=35307932]
+modulate = Color(3.3691526e-06, 0, 0.7734078, 1)
+position = Vector2(-9.094967e-13, 1.5258805e-05)
+scale = Vector2(64, 13.999997)
+mesh = SubResource("QuadMesh_rtrbs")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Skeleton2D/chest/arm2" unique_id=819586209]
+modulate = Color(2.5027991e-06, 0, 0.7050902, 1)
+position = Vector2(-2.2649765e-06, 0)
+scale = Vector2(64, 13.999997)
+mesh = SubResource("QuadMesh_rtrbs")
+
+[node name="hip" type="Bone2D" parent="Skeleton2D/chest" unique_id=1626902125]
+position = Vector2(0, 72)
+rest = Transform2D(1, 0, 0, 1, 0, 72)
+editor_settings/show_bone_gizmo = false
+
+[node name="knee" type="Bone2D" parent="Skeleton2D/chest/hip" unique_id=1402185437]
+position = Vector2(16, 16)
+rotation = 0.87266463
+rest = Transform2D(0.64278764, 0.76604444, -0.76604444, 0.64278764, 16, 16)
+editor_settings/show_bone_gizmo = false
+
+[node name="leg" type="Bone2D" parent="Skeleton2D/chest/hip/knee" unique_id=1392931119]
+position = Vector2(42.36908, 23.934507)
+rotation = 0.8726645
+scale = Vector2(0.9999994, 0.9999994)
+rest = Transform2D(0.64278734, 0.7660439, -0.7660439, 0.64278734, 42.36908, 23.934507)
+editor_settings/show_bone_gizmo = false
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Skeleton2D/chest/hip/knee/leg" unique_id=2022381388]
+modulate = Color(0.73333335, 0.6313726, 0, 1)
+position = Vector2(-1.4305115e-06, 0)
+scale = Vector2(79.99999, 16.000002)
+mesh = SubResource("QuadMesh_mrx3e")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Skeleton2D/chest/hip/knee" unique_id=732713764]
+modulate = Color(0.73333335, 0.6313726, 0, 1)
+position = Vector2(1.6308792e-07, 2.8756801e-08)
+scale = Vector2(48, 16.000002)
+mesh = SubResource("QuadMesh_mrx3e")
+
+[node name="knee2" type="Bone2D" parent="Skeleton2D/chest/hip" unique_id=64006046]
+position = Vector2(0, 16)
+rotation = -1.9198622
+scale = Vector2(0.9999994, 0.9999994)
+rest = Transform2D(-0.34201992, -0.9396921, 0.9396921, -0.34201992, 0, 16)
+editor_settings/show_bone_gizmo = false
+
+[node name="leg2" type="Bone2D" parent="Skeleton2D/chest/hip/knee2" unique_id=692209061]
+position = Vector2(-45.105274, -16.416973)
+rotation = 0.5235988
+scale = Vector2(0.9999984, 0.9999984)
+rest = Transform2D(0.866024, 0.4999992, -0.4999992, 0.866024, -45.105274, -16.416973)
+editor_settings/show_bone_gizmo = false
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Skeleton2D/chest/hip/knee2/leg2" unique_id=594886499]
+modulate = Color(0.7943986, 3.2247603e-06, 9.62615e-07, 1)
+position = Vector2(-3.0517578e-05, 0)
+scale = Vector2(79.99999, 16.000002)
+mesh = SubResource("QuadMesh_mrx3e")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Skeleton2D/chest/hip/knee2" unique_id=1400505713]
+modulate = Color(0.76020277, 3.6820024e-06, 5.7756904e-07, 1)
+position = Vector2(3.8146973e-06, 0)
+scale = Vector2(48, 16.000002)
+mesh = SubResource("QuadMesh_mrx3e")
+
+[node name="head" type="Bone2D" parent="Skeleton2D/chest" unique_id=999844458]
+position = Vector2(8, -24)
+rest = Transform2D(1, 0, 0, 1, 8, -24)
+editor_settings/show_bone_gizmo = false
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Skeleton2D/chest/head" unique_id=952213959]
+modulate = Color(0.2901961, 0, 0, 1)
+position = Vector2(0, -7.1525574e-07)
+scale = Vector2(40.295357, 40.250008)
+mesh = SubResource("SphereMesh_erw1h")
+
+[node name="Sprite2D" type="Sprite2D" parent="Skeleton2D/chest/head" unique_id=331730020]
+position = Vector2(7.999999, 4.5474735e-13)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("1_q2lpl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=343692471]
+visible = false
+position = Vector2(2, 36)
+shape = SubResource("RectangleShape2D_tv0cb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1168788222]
+libraries/ = SubResource("AnimationLibrary_n74hp")
+autoplay = &"idle"
