@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bbnu7uebaxotf"]
+
+[ext_resource type="Texture2D" uid="uid://b2pub0h3b5sux" path="res://icon.svg" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://cpx0n5bqyh15e" path="res://scripts/enemy.gd" id="1_md0e3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
+size = Vector2(128, 136)
+
+[sub_resource type="Gradient" id="Gradient_md0e3"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8qclf"]
+gradient = SubResource("Gradient_md0e3")
+width = 160
+height = 49
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="Gradient" id="Gradient_4ra3w"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w8i8w"]
+gradient = SubResource("Gradient_4ra3w")
+width = 160
+height = 49
+fill_from = Vector2(0.8669725, 1)
+
+[node name="Enemy" type="Node2D" unique_id=130987221]
+script = ExtResource("1_md0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1225273068]
+position = Vector2(0, -4)
+scale = Vector2(1, 1.0625)
+texture = ExtResource("1_7p1mj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=531923491]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=47771860]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_erw1h")
+
+[node name="healthb" type="TextureProgressBar" parent="." unique_id=676408147]
+offset_left = -71.99999
+offset_top = -104.0
+offset_right = 88.00001
+offset_bottom = -55.0
+scale = Vector2(0.90000004, 0.5)
+value = 100.0
+texture_under = SubResource("GradientTexture2D_8qclf")
+texture_progress = SubResource("GradientTexture2D_w8i8w")
+tint_under = Color(1, 0, 0, 1)
+tint_progress = Color(0, 1, 0, 1)
+
+[node name="rayl" type="RayCast2D" parent="." unique_id=256613108]
+target_position = Vector2(-80, 0)
+collide_with_areas = true
+
+[node name="rayr" type="RayCast2D" parent="." unique_id=477341784]
+target_position = Vector2(80, 0)
+collide_with_areas = true

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8bw3n1klxfny"]
 
 [ext_resource type="PackedScene" uid="uid://d1l4oetw6poeo" path="res://scenes/deathpoint.tscn" id="1_4xfga"]
+[ext_resource type="Texture2D" uid="uid://dtvrrnqsmqwjn" path="res://assets/bg.png" id="1_gldc4"]
 [ext_resource type="PackedScene" uid="uid://debh56x1lqowk" path="res://scenes/door.tscn" id="2_paxxb"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_erw1h"]
@@ -17,8 +18,6 @@ size = Vector2(2816, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e0an3"]
 size = Vector2(432, 48)
-
-[sub_resource type="PrismMesh" id="PrismMesh_cu3ed"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_4xfga"]
 
@@ -48,22 +47,10 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Platform2:position")
+tracks/1/path = NodePath("Platform3:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-512, -456)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Platform3:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -89,22 +76,10 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Platform2:position")
+tracks/1/path = NodePath("Platform3:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.8666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-512, -456), Vector2(512, -456)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Platform3:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.93333334, 1.8666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
@@ -120,6 +95,11 @@ _data = {
 [node name="Map" type="Node2D" unique_id=628433956]
 metadata/_edit_horizontal_guides_ = [-472.0]
 metadata/_edit_vertical_guides_ = [512.0, -512.0, -2176.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=199641382]
+position = Vector2(-167.99998, 24)
+scale = Vector2(32.12, 32.12)
+texture = ExtResource("1_gldc4")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1552861404]
 
@@ -156,20 +136,6 @@ mesh = SubResource("QuadMesh_wijl4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1484014543]
 shape = SubResource("RectangleShape2D_e0an3")
-
-[node name="Platform2" type="AnimatableBody2D" parent="." unique_id=280210414]
-position = Vector2(-512, -456)
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform2" unique_id=7763960]
-modulate = Color(0, 0, 0.30980393, 1)
-position = Vector2(-1.9073486e-06, 31.999996)
-scale = Vector2(112.000015, 96.00002)
-mesh = SubResource("PrismMesh_cu3ed")
-
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Platform2" unique_id=676638328]
-position = Vector2(-5.714302, 11.294102)
-scale = Vector2(0.2380953, 0.29411766)
-polygon = PackedVector2Array(-211.19995, -92.79993, 259.19995, -92.79993, 24, 233.59998)
 
 [node name="Platform3" type="AnimatableBody2D" parent="." unique_id=234325193]
 position = Vector2(-1664, -88)
