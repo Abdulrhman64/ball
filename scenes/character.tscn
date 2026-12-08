@@ -609,6 +609,81 @@ width = 112
 height = 24
 fill_from = Vector2(1, 0.96330273)
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lrhn5"]
+animation = &"click"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_my7n2"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dp8ca"]
+animation = &"hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0lw5n"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2cgup"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lrhn5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_my7n2"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dp8ca"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0lw5n"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2cgup"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a5ia6"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0dpix"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2hyy3"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_irmqu"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7eonc"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_50cep"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8yvht"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lagn4"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x8k1v"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ih8y6"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_erw1h"]
+states/End/position = Vector2(845, 72)
+states/Start/position = Vector2(144, 66)
+states/click/node = SubResource("AnimationNodeAnimation_lrhn5")
+states/click/position = Vector2(520, 188)
+states/fall/node = SubResource("AnimationNodeAnimation_my7n2")
+states/fall/position = Vector2(567, 36)
+states/hit/node = SubResource("AnimationNodeAnimation_dp8ca")
+states/hit/position = Vector2(554, 105)
+states/idle/node = SubResource("AnimationNodeAnimation_0lw5n")
+states/idle/position = Vector2(285, 8)
+states/walk/node = SubResource("AnimationNodeAnimation_2cgup")
+states/walk/position = Vector2(169, 156)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_lrhn5"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_my7n2"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_dp8ca"), "idle", "fall", SubResource("AnimationNodeStateMachineTransition_0lw5n"), "fall", "idle", SubResource("AnimationNodeStateMachineTransition_2cgup"), "walk", "fall", SubResource("AnimationNodeStateMachineTransition_a5ia6"), "fall", "walk", SubResource("AnimationNodeStateMachineTransition_0dpix"), "idle", "click", SubResource("AnimationNodeStateMachineTransition_2hyy3"), "click", "idle", SubResource("AnimationNodeStateMachineTransition_irmqu"), "walk", "click", SubResource("AnimationNodeStateMachineTransition_7eonc"), "click", "walk", SubResource("AnimationNodeStateMachineTransition_50cep"), "hit", "idle", SubResource("AnimationNodeStateMachineTransition_8yvht"), "idle", "hit", SubResource("AnimationNodeStateMachineTransition_lagn4"), "walk", "hit", SubResource("AnimationNodeStateMachineTransition_x8k1v"), "hit", "walk", SubResource("AnimationNodeStateMachineTransition_ih8y6")]
+
 [node name="Character" type="CharacterBody2D" unique_id=338288901 groups=["player"]]
 script = ExtResource("1_rkhd4")
 friction = 1800
@@ -737,6 +812,10 @@ texture_under = SubResource("GradientTexture2D_lrhn5")
 texture_progress = SubResource("GradientTexture2D_my7n2")
 tint_under = Color(1, 0, 0, 1)
 tint_progress = Color(0, 1, 0, 1)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1672324873]
+tree_root = SubResource("AnimationNodeStateMachine_erw1h")
+anim_player = NodePath("../AnimationPlayer")
 
 [connection signal="timeout" from="clickt" to="." method="_on_clickt_timeout"]
 [connection signal="timeout" from="deatht" to="." method="_on_deatht_timeout"]

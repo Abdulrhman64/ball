@@ -6,6 +6,7 @@ extends CharacterBody2D
 @onready var coll = $CollisionShape2D
 @onready var deatht: Timer = $deatht
 @onready var healthb: TextureProgressBar = $healthb
+@onready var animt: AnimationTree = $AnimationTree
 
 @export var speed = 600
 @export var acc = 1800
@@ -25,13 +26,13 @@ func _physics_process(delta):
 
 	if Input.is_action_just_pressed("e"):
 		clicking = true
-		anim.play("click")
+		animt.get("parameters/playback").travel("click")
 		ct.start()
 
 	if Input.is_action_just_pressed("m1"):
 		if is_on_floor():
 			clicking = true
-			anim.play("hit")
+			animt.get("parameters/playback").travel("hit")
 			ct.start()
 
 	if Input.is_action_pressed("a"):
@@ -49,17 +50,18 @@ func _physics_process(delta):
 		if Input.is_action_just_pressed("space"):
 			velocity.y = -600
 
-	move_and_slide()
 
 	if not is_on_floor ():
-		anim.play("fall")
+		animt.get("parameters/playback").travel("fall")
 
 	elif abs(velocity.x) > 10:
-		anim.play("walk")
+		animt.get("parameters/playback").travel("walk")
 
 	else:
 		if not clicking:
-			anim.play("idle")
+			animt.get("parameters/playback").travel("idle")
+
+	move_and_slide()
 
 func _on_clickt_timeout() -> void:
 	clicking = false
