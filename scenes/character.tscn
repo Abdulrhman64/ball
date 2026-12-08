@@ -265,6 +265,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(16, 24), Vector2(32, -31.999998)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D2/chest/arm2/rod/CollisionShape2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.06666667, 6.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
 
 [sub_resource type="Animation" id="Animation_2cgup"]
 resource_name = "hit"
@@ -430,6 +442,18 @@ tracks/5/keys = {
 "update": 0,
 "values": [Vector2(2.6226035e-06, 8.000002), Vector2(2.2737368e-13, 16)]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Skeleton2D2/chest/arm2/rod/CollisionShape2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.06666667, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
 
 [sub_resource type="Animation" id="Animation_my7n2"]
 resource_name = "walk"
@@ -542,6 +566,18 @@ tracks/8/keys = {
 "update": 0,
 "values": [Vector2(8, -48), Vector2(8, -40), Vector2(8, -48), Vector2(8, -40)]
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Skeleton2D2/chest/arm2/rod/CollisionShape2D:disabled")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.033333335, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_my7n2"]
 _data = {
@@ -552,6 +588,26 @@ _data = {
 &"idle": SubResource("Animation_lrhn5"),
 &"walk": SubResource("Animation_my7n2")
 }
+
+[sub_resource type="Gradient" id="Gradient_lrhn5"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.43506494)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lrhn5"]
+gradient = SubResource("Gradient_lrhn5")
+width = 112
+height = 24
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_my7n2"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.41558442)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_my7n2"]
+gradient = SubResource("Gradient_my7n2")
+width = 112
+height = 24
+fill_from = Vector2(1, 0.96330273)
 
 [node name="Character" type="CharacterBody2D" unique_id=338288901 groups=["player"]]
 script = ExtResource("1_rkhd4")
@@ -587,7 +643,7 @@ texture = ExtResource("1_glpr6")
 
 [node name="arm" type="Bone2D" parent="Skeleton2D2/chest" unique_id=1583322981]
 position = Vector2(-16, 24)
-scale = Vector2(0.99999946, 0.99999946)
+scale = Vector2(0.9999992, 0.9999992)
 rest = Transform2D(1, 0, 0, 1, -40, 24)
 editor_settings/show_bone_gizmo = false
 
@@ -621,7 +677,7 @@ skew = 0.5702261
 shape = SubResource("RectangleShape2D_tv0cb")
 disabled = true
 
-[node name="rod" type="Area2D" parent="Skeleton2D2/chest/arm2" unique_id=2077308159 groups=["int"]]
+[node name="rod" type="Area2D" parent="Skeleton2D2/chest/arm2" unique_id=2077308159 groups=["int", "weapon"]]
 position = Vector2(8.000001, 32.000004)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Skeleton2D2/chest/arm2/rod" unique_id=1544865621]
@@ -668,4 +724,19 @@ libraries/ = SubResource("AnimationLibrary_my7n2")
 [node name="clickt" type="Timer" parent="." unique_id=1299832301]
 wait_time = 1.141
 
+[node name="deatht" type="Timer" parent="." unique_id=1856645237]
+
+[node name="healthb" type="TextureProgressBar" parent="." unique_id=430756225]
+offset_left = -48.0
+offset_top = -104.0
+offset_right = 64.0
+offset_bottom = -80.0
+max_value = 200.0
+value = 200.0
+texture_under = SubResource("GradientTexture2D_lrhn5")
+texture_progress = SubResource("GradientTexture2D_my7n2")
+tint_under = Color(1, 0, 0, 1)
+tint_progress = Color(0, 1, 0, 1)
+
 [connection signal="timeout" from="clickt" to="." method="_on_clickt_timeout"]
+[connection signal="timeout" from="deatht" to="." method="_on_deatht_timeout"]

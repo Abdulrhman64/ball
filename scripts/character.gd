@@ -3,15 +3,22 @@ extends CharacterBody2D
 @onready var anim = $AnimationPlayer
 @onready var skeleton = $Skeleton2D2
 @onready var ct = $clickt
+@onready var coll = $CollisionShape2D
+@onready var deatht: Timer = $deatht
+@onready var healthb: TextureProgressBar = $healthb
 
 @export var speed = 600
 @export var acc = 1800
 @export var friction = 2200
 
+var health = 200
 var moving = false
 var clicking = false
 
 func _physics_process(delta):
+
+	healthb.max_value = 200
+	healthb.value = health
 
 	if not is_on_floor():
 		velocity.y += 1800 * delta
@@ -56,3 +63,18 @@ func _physics_process(delta):
 
 func _on_clickt_timeout() -> void:
 	clicking = false
+
+func damage(am):
+	health -= am
+	if health <= 0:
+		die()
+
+func die():
+	health = 0
+	modulate = Color.TOMATO
+	rotate(deg_to_rad(-90))
+	coll.queue_free()
+	deatht.start()
+
+func _on_deatht_timeout() -> void:
+	get_tree().reload_current_scene()
