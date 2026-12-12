@@ -15,13 +15,14 @@ func _process(delta: float) -> void:
 	healthb.value = chealth
 	if chealth <= 0:
 		anim.play("die")
+	else:
+		position.x += dir * 400 * delta
 	if rayr.is_colliding():
 		dir = -1
 		sp.flip_h = true
 	if rayl.is_colliding():
 		dir = 1
 		sp.flip_h = false
-	position.x += dir * 400 * delta
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("weapon"):
@@ -30,4 +31,4 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		body.damage(50)
+		body.damage(20)

@@ -7,11 +7,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tv0cb"]
 size = Vector2(24.000008, 26)
 
-[sub_resource type="QuadMesh" id="QuadMesh_tv0cb"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtrbs"]
-size = Vector2(81.00001, 8)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
 size = Vector2(60, 208)
 
@@ -152,19 +147,31 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Skeleton2D2/chest/arm2/rod/CollisionShape2D:disabled")
+tracks/11/path = NodePath("Skeleton2D2:rotation")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Skeleton2D2:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_0lw5n"]
 resource_name = "click"
-length = 1.2333333
+length = 0.7
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -172,7 +179,7 @@ tracks/0/path = NodePath("Skeleton2D2/chest/arm2:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.53333336, 1.1333333),
+"times": PackedFloat32Array(0, 0.33333334, 0.6666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, -1.3962634, 0.0]
@@ -184,7 +191,7 @@ tracks/1/path = NodePath("Skeleton2D2/chest/arm2:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.53333336, 1.1666666),
+"times": PackedFloat32Array(0, 0.33333334, 0.6666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(16, 24), Vector2(64, -15.999996), Vector2(16, 24)]
@@ -196,7 +203,7 @@ tracks/2/path = NodePath("Skeleton2D2/chest/head:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.033333335, 0.46666667, 1),
+"times": PackedFloat32Array(0.033333335, 0.33333334, 0.6666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(8, -48), Vector2(8, -40), Vector2(8, -48)]
@@ -208,14 +215,14 @@ tracks/3/path = NodePath("Skeleton2D2/chest/arm2/Sprite2D2/int/CollisionShape2D:
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.033333335, 0.36666667, 0.76666665, 1.0333333),
+"times": PackedFloat32Array(0.033333335, 0.13333334, 0.6, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [true, false, false, true]
 }
 
-[sub_resource type="Animation" id="Animation_dp8ca"]
-resource_name = "fall"
+[sub_resource type="Animation" id="Animation_a5ia6"]
+resource_name = "death"
 length = 6.9333334
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -268,102 +275,78 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Skeleton2D2/chest/arm2/rod/CollisionShape2D:disabled")
+tracks/4/path = NodePath("Skeleton2D2:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.06666667, 6.9),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, true]
-}
-
-[sub_resource type="Animation" id="Animation_2cgup"]
-resource_name = "hit"
-length = 0.8666667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Skeleton2D2/chest/head:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(8, -48), Vector2(8, -40), Vector2(8, -48)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Skeleton2D2/chest/arm:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.43333334),
+"times": PackedFloat32Array(0.06666667, 1.4666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 0.15804645]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Skeleton2D2/chest/arm:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.43333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-16, 24), Vector2(-24, 23.999996)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Skeleton2D2/chest/arm2:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.36666667, 0.76666665),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [0.0, -2.268928, 0.0, 0.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Skeleton2D2/chest/arm2:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.36666667, 0.76666665),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(16, 24), Vector2(40.000004, -48), Vector2(24, 24), Vector2(16, 24)]
+"values": [0.0, -1.5332644]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Skeleton2D2/chest/Sprite2D:position")
+tracks/5/path = NodePath("Skeleton2D2:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0.1, 1.3666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(2.6226035e-06, 8.000002), Vector2(2.2737368e-13, 16)]
+"values": [Color(1, 1, 1, 1), Color(1, 0.3573256, 0.2902088, 1)]
 }
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Skeleton2D2/chest/arm2/rod/CollisionShape2D:disabled")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0.033333335, 0.16666667, 0.6666667, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [true, false, false, true]
+
+[sub_resource type="Animation" id="Animation_dp8ca"]
+resource_name = "fall"
+length = 6.9333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D2/chest/arm:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.7925267]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D2/chest/arm:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-16, 16), Vector2(-32, -40)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D2/chest/arm2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -2.7925267]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D2/chest/arm2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(16, 24), Vector2(32, -31.999998)]
 }
 
 [sub_resource type="Animation" id="Animation_lrhn5"]
@@ -441,18 +424,6 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(2.6226035e-06, 8.000002), Vector2(2.2737368e-13, 16)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Skeleton2D2/chest/arm2/rod/CollisionShape2D:disabled")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0.06666667, 0.73333335),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, true]
 }
 
 [sub_resource type="Animation" id="Animation_my7n2"]
@@ -566,25 +537,13 @@ tracks/8/keys = {
 "update": 0,
 "values": [Vector2(8, -48), Vector2(8, -40), Vector2(8, -48), Vector2(8, -40)]
 }
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("Skeleton2D2/chest/arm2/rod/CollisionShape2D:disabled")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
-"times": PackedFloat32Array(0.033333335, 0.8666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, true]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_my7n2"]
 _data = {
 &"RESET": SubResource("Animation_rkhd4"),
 &"click": SubResource("Animation_0lw5n"),
+&"death": SubResource("Animation_a5ia6"),
 &"fall": SubResource("Animation_dp8ca"),
-&"hit": SubResource("Animation_2cgup"),
 &"idle": SubResource("Animation_lrhn5"),
 &"walk": SubResource("Animation_my7n2")
 }
@@ -612,11 +571,11 @@ fill_from = Vector2(1, 0.96330273)
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lrhn5"]
 animation = &"click"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a5ia6"]
+animation = &"death"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_my7n2"]
 animation = &"fall"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dp8ca"]
-animation = &"hit"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0lw5n"]
 animation = &"idle"
@@ -637,52 +596,55 @@ xfade_time = 0.1
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2cgup"]
-xfade_time = 0.1
+xfade_time = 0.3
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a5ia6"]
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0dpix"]
-xfade_time = 0.1
+xfade_time = 0.3
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2hyy3"]
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_irmqu"]
 xfade_time = 0.1
+switch_mode = 2
+advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7eonc"]
 xfade_time = 0.1
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_50cep"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rbud2"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vovfy"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u0pwc"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bj47h"]
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8yvht"]
 xfade_time = 0.1
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lagn4"]
-xfade_time = 0.1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x8k1v"]
-xfade_time = 0.1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ih8y6"]
-xfade_time = 0.1
-
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_erw1h"]
 states/End/position = Vector2(845, 72)
-states/Start/position = Vector2(144, 66)
+states/Start/position = Vector2(-89, 165)
 states/click/node = SubResource("AnimationNodeAnimation_lrhn5")
-states/click/position = Vector2(520, 188)
+states/click/position = Vector2(809, 187)
+states/death/node = SubResource("AnimationNodeAnimation_a5ia6")
+states/death/position = Vector2(737, 8)
 states/fall/node = SubResource("AnimationNodeAnimation_my7n2")
-states/fall/position = Vector2(567, 36)
-states/hit/node = SubResource("AnimationNodeAnimation_dp8ca")
-states/hit/position = Vector2(554, 105)
+states/fall/position = Vector2(-57, 31)
 states/idle/node = SubResource("AnimationNodeAnimation_0lw5n")
 states/idle/position = Vector2(285, 8)
 states/walk/node = SubResource("AnimationNodeAnimation_2cgup")
 states/walk/position = Vector2(169, 156)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_lrhn5"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_my7n2"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_dp8ca"), "idle", "fall", SubResource("AnimationNodeStateMachineTransition_0lw5n"), "fall", "idle", SubResource("AnimationNodeStateMachineTransition_2cgup"), "walk", "fall", SubResource("AnimationNodeStateMachineTransition_a5ia6"), "fall", "walk", SubResource("AnimationNodeStateMachineTransition_0dpix"), "idle", "click", SubResource("AnimationNodeStateMachineTransition_2hyy3"), "click", "idle", SubResource("AnimationNodeStateMachineTransition_irmqu"), "walk", "click", SubResource("AnimationNodeStateMachineTransition_7eonc"), "click", "walk", SubResource("AnimationNodeStateMachineTransition_50cep"), "hit", "idle", SubResource("AnimationNodeStateMachineTransition_8yvht"), "idle", "hit", SubResource("AnimationNodeStateMachineTransition_lagn4"), "walk", "hit", SubResource("AnimationNodeStateMachineTransition_x8k1v"), "hit", "walk", SubResource("AnimationNodeStateMachineTransition_ih8y6")]
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_lrhn5"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_my7n2"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_dp8ca"), "idle", "fall", SubResource("AnimationNodeStateMachineTransition_0lw5n"), "fall", "idle", SubResource("AnimationNodeStateMachineTransition_2cgup"), "walk", "fall", SubResource("AnimationNodeStateMachineTransition_a5ia6"), "fall", "walk", SubResource("AnimationNodeStateMachineTransition_0dpix"), "idle", "click", SubResource("AnimationNodeStateMachineTransition_2hyy3"), "click", "idle", SubResource("AnimationNodeStateMachineTransition_irmqu"), "walk", "click", SubResource("AnimationNodeStateMachineTransition_7eonc"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_rbud2"), "walk", "death", SubResource("AnimationNodeStateMachineTransition_vovfy"), "fall", "death", SubResource("AnimationNodeStateMachineTransition_u0pwc"), "click", "death", SubResource("AnimationNodeStateMachineTransition_bj47h"), "fall", "click", SubResource("AnimationNodeStateMachineTransition_8yvht")]
+graph_offset = Vector2(-241.68765, 0)
 
 [node name="Character" type="CharacterBody2D" unique_id=338288901 groups=["player"]]
 script = ExtResource("1_rkhd4")
@@ -698,6 +660,9 @@ editor_settings/show_bone_gizmo = false
 position = Vector2(-8, 88)
 scale = Vector2(0.9999999, 0.9999999)
 rest = Transform2D(1, 0, 0, 1, -16, 64)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
 editor_settings/show_bone_gizmo = false
 
 [node name="Sprite2D3" type="Sprite2D" parent="Skeleton2D2/chest/leg" unique_id=1783871524]
@@ -707,8 +672,11 @@ texture = ExtResource("1_glpr6")
 
 [node name="leg2" type="Bone2D" parent="Skeleton2D2/chest" unique_id=853972805]
 position = Vector2(8, 88)
-scale = Vector2(0.9999999, 0.9999999)
+scale = Vector2(0.99999976, 0.99999976)
 rest = Transform2D(1, 0, 0, 1, 16, 64)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
 editor_settings/show_bone_gizmo = false
 
 [node name="Sprite2D4" type="Sprite2D" parent="Skeleton2D2/chest/leg2" unique_id=999284735]
@@ -720,6 +688,9 @@ texture = ExtResource("1_glpr6")
 position = Vector2(-16, 24)
 scale = Vector2(0.9999992, 0.9999992)
 rest = Transform2D(1, 0, 0, 1, -40, 24)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
 editor_settings/show_bone_gizmo = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Skeleton2D2/chest/arm" unique_id=1062689537]
@@ -731,8 +702,11 @@ texture = ExtResource("1_glpr6")
 
 [node name="arm2" type="Bone2D" parent="Skeleton2D2/chest" unique_id=9639762]
 position = Vector2(16, 24)
-scale = Vector2(0.9999999, 0.9999999)
+scale = Vector2(0.99999976, 0.99999976)
 rest = Transform2D(1, 0, 0, 1, 40, 24)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
 editor_settings/show_bone_gizmo = false
 
 [node name="Sprite2D2" type="Sprite2D" parent="Skeleton2D2/chest/arm2" unique_id=1150005106]
@@ -741,7 +715,7 @@ rotation = -0.17453292
 scale = Vector2(0.20312503, 0.8125)
 texture = ExtResource("1_glpr6")
 
-[node name="int" type="Area2D" parent="Skeleton2D2/chest/arm2/Sprite2D2" unique_id=1873415971 groups=["int"]]
+[node name="int" type="Area2D" parent="Skeleton2D2/chest/arm2/Sprite2D2" unique_id=1873415971 groups=["int", "weapon"]]
 position = Vector2(11.429932, 40.496044)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Skeleton2D2/chest/arm2/Sprite2D2/int" unique_id=1465906713]
@@ -752,24 +726,16 @@ skew = 0.5702261
 shape = SubResource("RectangleShape2D_tv0cb")
 disabled = true
 
-[node name="rod" type="Area2D" parent="Skeleton2D2/chest/arm2" unique_id=2077308159 groups=["int", "weapon"]]
-position = Vector2(8.000001, 32.000004)
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Skeleton2D2/chest/arm2/rod" unique_id=1544865621]
-modulate = Color(0.5931336, 0.59313357, 0.59313357, 1)
-position = Vector2(32.000008, 1.9073486e-06)
-rotation = 1.5707964
-scale = Vector2(7.3675933, 81.7172)
-mesh = SubResource("QuadMesh_tv0cb")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skeleton2D2/chest/arm2/rod" unique_id=320145407]
-position = Vector2(32.000004, 0)
-shape = SubResource("RectangleShape2D_rtrbs")
-disabled = true
+[node name="wmount" type="Marker2D" parent="Skeleton2D2/chest/arm2" unique_id=186882029]
+position = Vector2(8.000002, 32.000004)
+scale = Vector2(1.0000001, 1.0000001)
 
 [node name="head" type="Bone2D" parent="Skeleton2D2/chest" unique_id=892536031]
 position = Vector2(8, -48)
 rest = Transform2D(1, 0, 0, 1, 0, -56)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
 editor_settings/show_bone_gizmo = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Skeleton2D2/chest/head" unique_id=96208361]
@@ -796,10 +762,8 @@ shape = SubResource("RectangleShape2D_erw1h")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=433579075]
 libraries/ = SubResource("AnimationLibrary_my7n2")
 
-[node name="clickt" type="Timer" parent="." unique_id=1299832301]
-wait_time = 1.141
-
 [node name="deatht" type="Timer" parent="." unique_id=1856645237]
+wait_time = 1.5
 
 [node name="healthb" type="TextureProgressBar" parent="." unique_id=430756225]
 offset_left = -48.0
@@ -817,5 +781,4 @@ tint_progress = Color(0, 1, 0, 1)
 tree_root = SubResource("AnimationNodeStateMachine_erw1h")
 anim_player = NodePath("../AnimationPlayer")
 
-[connection signal="timeout" from="clickt" to="." method="_on_clickt_timeout"]
 [connection signal="timeout" from="deatht" to="." method="_on_deatht_timeout"]
