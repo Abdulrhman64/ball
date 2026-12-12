@@ -20,8 +20,13 @@ var dead = false
 func _physics_process(delta):
 	var playback = animt.get("parameters/playback")
 	var cstate = playback.get_current_node()
+
 	if not is_on_floor():
-		velocity.y += 1800 * delta
+		if Input.is_action_pressed("s"):
+			velocity.y += 2300 * delta
+		else:
+			velocity.y += 1800 * delta
+
 	if not dead:
 		healthb.max_value = 200
 		healthb.value = health

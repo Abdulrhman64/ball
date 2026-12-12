@@ -15,7 +15,7 @@ size = Vector2(20, 144)
 [node name="Map" parent="." unique_id=628433956 instance=ExtResource("1_0wfyh")]
 
 [node name="Character" parent="." unique_id=338288901 instance=ExtResource("2_sugp2")]
-position = Vector2(688, -152)
+position = Vector2(688, -168)
 
 [node name="Camera2D" type="Camera2D" parent="Character" unique_id=350610450]
 
